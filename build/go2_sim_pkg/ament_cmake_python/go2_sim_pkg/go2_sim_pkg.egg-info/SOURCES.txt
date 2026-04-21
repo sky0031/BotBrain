@@ -1,0 +1,6 @@
+setup.py
+go2_sim_pkg/__init__.py
+go2_sim_pkg.egg-info/PKG-INFO
+go2_sim_pkg.egg-info/SOURCES.txt
+go2_sim_pkg.egg-info/dependency_links.txt
+go2_sim_pkg.egg-info/top_level.txt

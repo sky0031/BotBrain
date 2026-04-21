@@ -500,3 +500,6 @@ See the [Creating a Custom Robot Package](#creating-a-custom-robot-package) guid
 <p align="right">
   <img src="https://cdn.prod.website-files.com/672ed723fbdc1589fa127239/67522c0342667cac3a16a994_Bot%20icon%20(1).png" alt="Bot icon" width="110">
 </p>
+
+
+ros2 launch bot_bringup bringup.launch.py

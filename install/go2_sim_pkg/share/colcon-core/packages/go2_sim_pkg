@@ -1,0 +1,1 @@
+bot_custom_interfaces:bot_localization:bot_localization_interfaces:bot_navigation:bot_yolo:geometry_msgs:lifecycle_msgs:nav2_amcl:nav2_common:nav2_lifecycle_manager:nav2_map_server:rclpy:ros2launch:rtabmap_slam:sensor_msgs:std_msgs:std_srvs:tf2_ros:topic_tools:xacro

@@ -1,0 +1,11 @@
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/uninstall.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/go2_sim_pkg_uninstall.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/ament_cmake_python_symlink_go2_sim_pkg.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/ament_cmake_python_build_go2_sim_pkg_egg.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/test.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/edit_cache.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/rebuild_cache.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/list_install_components.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/install.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/install/local.dir
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/CMakeFiles/install/strip.dir

@@ -1,0 +1,50 @@
+footprint_to_odom_ekf:
+  ros__parameters:
+    frequency: 50.0
+    publish_tf: true
+    transform_timeout: 0.01
+    # transform_time_offset: 0.05
+    two_d_mode: true
+    # diagnostics_agg: true
+
+    #x     , y     , z,
+    #roll  , pitch , yaw,
+    #vx    , vy    , vz,
+    #vroll , vpitch, vyaw,
+    #ax    , ay    , az
+
+    # BotBrain sim fix: CHAMP's state_estimation_node relies on an ExactTime
+    # sync of /joint_states + /foot_contacts. In the Gazebo bringup these two
+    # topics publish on different time sources (joint_state_broadcaster uses
+    # sim time from ros2_control, champ_gazebo/contact_sensor uses its own
+    # clock), so the sync callback never fires, leg kinematics never update,
+    # and /odom/raw permanently reports vx=vy=0. Result: the robot rotates
+    # correctly (IMU yaw fuses below) but never translates in /odom, and the
+    # map "walls creep toward the robot" because scans arrive in a base_link
+    # that map->odom holds still.
+    #
+    # We redirect odom0 to a ground-truth bridge
+    # (go2_sim_pkg/sim_cmd_vel_odom.py) that republishes Gazebo's p3d pose
+    # plugin (/odom/ground_truth) as /odom/cmd_vel_raw with frame_id=odom.
+    # An earlier revision open-loop-integrated /cmd_vel here, but that gave
+    # bogus forward motion when the robot was blocked by walls (dog stuck,
+    # map kept extending). Ground-truth twist is zero when the robot is
+    # physically stopped, so the EKF and rtabmap agree with reality.
+    # This is sim-only; on real hardware we keep the upstream CHAMP path.
+    odom0: odom/cmd_vel_raw
+    odom0_config: [false, false, false,
+                  false, false, false,
+                    true,  true, false,
+                  false, false, true,
+                  false, false, false]
+
+    imu0: imu/data
+    imu0_config: [false, false, false,
+                  false, false, true,
+                  false, false, false,
+                  false, false,  true,
+                  false, false, false]
+
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom

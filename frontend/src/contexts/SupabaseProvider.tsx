@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { User, SupabaseClient } from '@supabase/supabase-js'
 import { createSupabaseClient } from '@/utils/supabase-client'
 import { useRouter } from 'next/navigation'
+import { isOfflineMode } from '@/utils/offline-mode'
 
 type SupabaseContextType = {
   user: User | null
@@ -78,6 +79,9 @@ export function SupabaseProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     if (!supabase) return
+    // In offline mode there is no real session to clear and no login
+    // page to return to — just keep the user where they are.
+    if (isOfflineMode()) return
     await fetch('/api/auth/logout', { method: 'POST' })
     await supabase.auth.signOut()
     router.push('/')

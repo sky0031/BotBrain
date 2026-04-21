@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/utils/supabase-server';
+import { isOfflineMode } from '@/utils/offline-mode';
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  
+
+  // Offline mode short-circuit: no session lookup, no redirects.
+  // This is the fast path when NEXT_PUBLIC_BOTBRAIN_OFFLINE=1 —
+  // every request is treated as authenticated.
+  if (isOfflineMode()) {
+    return NextResponse.next();
+  }
+
   // Create Supabase client
   const { supabase, response } = createSupabaseServerClient(request);
   

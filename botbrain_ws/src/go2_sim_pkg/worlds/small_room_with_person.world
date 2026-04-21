@@ -1,0 +1,209 @@
+<?xml version="1.0" ?>
+<!--
+  Same floor plan as small_room.world, with a few geometric stand-in props so
+  cameras / laser have something interesting to observe without needing the
+  Gazebo online model database.
+
+  Why inline geometry (no `model://person_standing`)?
+    Ignition / Gazebo Classic's default `model://` URIs fetch from
+    app.gazebosim.org, which is frequently unreachable from the dev machine.
+    `gzserver` then blocks waiting for the download, `spawn_entity.py` times
+    out after 30 s, and the robot is never spawned. Using in-world boxes
+    removes the dependency entirely and keeps the world single-file portable.
+
+  Contents:
+    - Walls / obstacles identical to small_room.world (AMCL + static map still valid)
+    - `person_proxy`: 3-box humanoid at (2.0, 1.0). Height ~1.75m. Colors set to
+      strong saturated values to give Gazebo's software renderer something clear
+      to show; YOLO will NOT detect this as class "person" (no textured mesh),
+      so on a GPU host substitute with `<include><uri>model://person_standing</uri></include>`
+      if YOLO validation is required.
+    - Two red cone-shaped stand-ins (cylinders) at (1.2, 0.0) and (1.2, -0.8).
+-->
+<sdf version="1.6">
+  <world name="small_room_with_person">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <model name="small_room_walls">
+      <static>true</static>
+
+      <link name="wall_north">
+        <pose>0 5.0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_south">
+        <pose>0 -5.0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_east">
+        <pose>5.0 0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_west">
+        <pose>-5.0 0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="obstacle_1">
+        <pose>-1.00 0.95 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>2.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>2.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.55 0.35 0.20 1</ambient>
+            <diffuse>0.70 0.45 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="obstacle_2">
+        <pose>2.05 -2.00 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 2.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 2.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.55 0.35 0.20 1</ambient>
+            <diffuse>0.70 0.45 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="person_proxy">
+      <static>true</static>
+      <pose>2.0 1.0 0 0 0 0</pose>
+
+      <link name="legs">
+        <pose>0 0 0.45 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.35 0.25 0.9</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.35 0.25 0.9</size></box></geometry>
+          <material>
+            <ambient>0.1 0.15 0.35 1</ambient>
+            <diffuse>0.15 0.2 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="torso">
+        <pose>0 0 1.2 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.4 0.22 0.6</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.4 0.22 0.6</size></box></geometry>
+          <material>
+            <ambient>0.6 0.1 0.1 1</ambient>
+            <diffuse>0.8 0.15 0.15 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="head">
+        <pose>0 0 1.65 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.2 0.2 0.22</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 0.2 0.22</size></box></geometry>
+          <material>
+            <ambient>0.8 0.65 0.5 1</ambient>
+            <diffuse>0.95 0.78 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_a">
+      <static>true</static>
+      <pose>1.2 0.0 0 0 0 0</pose>
+      <link name="cyl">
+        <pose>0 0 0.25 0 0 0</pose>
+        <collision name="col">
+          <geometry><cylinder><radius>0.12</radius><length>0.5</length></cylinder></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.12</radius><length>0.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.9 0.35 0.05 1</ambient>
+            <diffuse>1.0 0.45 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="cone_b">
+      <static>true</static>
+      <pose>1.2 -0.8 0 0 0 0</pose>
+      <link name="cyl">
+        <pose>0 0 0.25 0 0 0</pose>
+        <collision name="col">
+          <geometry><cylinder><radius>0.12</radius><length>0.5</length></cylinder></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><cylinder><radius>0.12</radius><length>0.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.9 0.35 0.05 1</ambient>
+            <diffuse>1.0 0.45 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

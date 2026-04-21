@@ -1,0 +1,1 @@
+rclpy;std_msgs;std_srvs;geometry_msgs;sensor_msgs;topic_tools;tf2_ros;nav2_common;nav2_map_server;nav2_lifecycle_manager;nav2_amcl;bot_custom_interfaces;bot_localization_interfaces;lifecycle_msgs;bot_navigation;bot_yolo;bot_localization;rtabmap_slam;ros2launch;xacro

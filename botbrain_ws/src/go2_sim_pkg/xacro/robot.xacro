@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+  go2_sim_pkg dummy robot description.
+
+  This is INTENTIONALLY a minimal placeholder URDF. The real Go2 robot
+  description (geometry, joints, meshes, sensors) is published by the
+  independent go2_simulation workspace (CHAMP + Gazebo Classic) running
+  in a separate terminal.
+
+  Why this file exists at all:
+    bot_bringup/bringup.launch.py ALWAYS includes bot_description, which
+    loads `{robot_model}_pkg/xacro/robot.xacro` into a robot_state_publisher.
+    Skipping it would require modifying shared bringup code. Providing a
+    dummy URDF is the non-invasive way to satisfy that contract without
+    colliding with the simulator's own TF tree (base_link / trunk / ...).
+
+  Frames declared here:
+    - {prefix}sim_dummy_base : a lone root link; never attached to the
+                               simulated robot.
+    - {prefix}interface_link : required by bot_description's static TF
+                               (interface_link -> botbrain_base).
+
+  Both frames will show up as an isolated small subtree in `view_frames`,
+  which is harmless.
+-->
+<robot name="go2_sim_dummy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="prefix" default=""/>
+
+  <link name="$(arg prefix)sim_dummy_base"/>
+
+  <link name="$(arg prefix)interface_link"/>
+
+  <joint name="$(arg prefix)sim_dummy_to_interface" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="$(arg prefix)sim_dummy_base"/>
+    <child  link="$(arg prefix)interface_link"/>
+  </joint>
+
+</robot>

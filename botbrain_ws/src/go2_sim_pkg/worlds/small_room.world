@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<!--
+  Gazebo world geometrically aligned with
+  botbrain_ws/src/go2_sim_pkg/config/empty_map.pgm:
+    room  : 10m x 10m, centered at world origin
+    origin: (-5, -5, 0), resolution 0.05 m/cell
+    walls : 4 outer walls, 0.1m thick, 0.8m tall
+    obs_1 : center (-1.00,  0.95), size 2.0 x 0.1 m, tall 0.8 m
+    obs_2 : center ( 2.05, -2.00), size 0.1 x 2.0 m, tall 0.8 m
+
+  The static map viewed by AMCL / global_costmap therefore matches
+  whatever the laser actually observes in Gazebo.
+-->
+<sdf version="1.6">
+  <world name="small_room">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+    </physics>
+
+    <model name="small_room_walls">
+      <static>true</static>
+
+      <link name="wall_north">
+        <pose>0 5.0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_south">
+        <pose>0 -5.0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>10.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_east">
+        <pose>5.0 0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="wall_west">
+        <pose>-5.0 0 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 10.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="obstacle_1">
+        <pose>-1.00 0.95 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>2.0 0.1 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>2.0 0.1 0.8</size></box></geometry>
+          <material>
+            <ambient>0.55 0.35 0.20 1</ambient>
+            <diffuse>0.70 0.45 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <link name="obstacle_2">
+        <pose>2.05 -2.00 0.4 0 0 0</pose>
+        <collision name="col">
+          <geometry><box><size>0.1 2.0 0.8</size></box></geometry>
+        </collision>
+        <visual name="vis">
+          <geometry><box><size>0.1 2.0 0.8</size></box></geometry>
+          <material>
+            <ambient>0.55 0.35 0.20 1</ambient>
+            <diffuse>0.70 0.45 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

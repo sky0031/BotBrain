@@ -1,0 +1,1 @@
+/home/yl/codes/github/BotBrain/botbrain_ws/src/go2_sim_pkg/scripts/sim_cmd_vel_odom.py

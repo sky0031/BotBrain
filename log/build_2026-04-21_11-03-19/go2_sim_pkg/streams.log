@@ -1,0 +1,79 @@
+[0.012s] Invoking command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake /home/yl/codes/github/BotBrain/botbrain_ws/src/go2_sim_pkg -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/yl/codes/github/BotBrain/install/go2_sim_pkg
+[0.064s] -- The C compiler identification is GNU 11.4.0
+[0.116s] -- The CXX compiler identification is GNU 11.4.0
+[0.132s] -- Detecting C compiler ABI info
+[0.206s] -- Detecting C compiler ABI info - done
+[0.213s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.213s] -- Detecting C compile features
+[0.213s] -- Detecting C compile features - done
+[0.221s] -- Detecting CXX compiler ABI info
+[0.308s] -- Detecting CXX compiler ABI info - done
+[0.316s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.316s] -- Detecting CXX compile features
+[0.316s] -- Detecting CXX compile features - done
+[0.321s] -- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.460s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.516s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.572s] -- Found rclpy: 3.3.16 (/opt/ros/humble/share/rclpy/cmake)
+[0.752s] -- Configuring done (0.7s)
+[0.757s] -- Generating done (0.0s)
+[0.759s] -- Build files have been written to: /home/yl/codes/github/BotBrain/build/go2_sim_pkg
+[0.763s] Invoked command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake /home/yl/codes/github/BotBrain/botbrain_ws/src/go2_sim_pkg -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/yl/codes/github/BotBrain/install/go2_sim_pkg
+[0.765s] Invoking command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake --build /home/yl/codes/github/BotBrain/build/go2_sim_pkg -- -j16 -l16
+[0.804s] Built target ament_cmake_python_symlink_go2_sim_pkg
+[0.968s] running egg_info
+[0.969s] creating go2_sim_pkg.egg-info
+[0.979s] writing go2_sim_pkg.egg-info/PKG-INFO
+[0.980s] writing dependency_links to go2_sim_pkg.egg-info/dependency_links.txt
+[0.980s] writing top-level names to go2_sim_pkg.egg-info/top_level.txt
+[0.980s] writing manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+[1.011s] reading manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+[1.012s] writing manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+[1.032s] Built target ament_cmake_python_build_go2_sim_pkg_egg
+[1.040s] Invoked command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake --build /home/yl/codes/github/BotBrain/build/go2_sim_pkg -- -j16 -l16
+[1.046s] Invoking command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake --install /home/yl/codes/github/BotBrain/build/go2_sim_pkg
+[1.050s] -- Install configuration: ""
+[1.050s] -- Execute custom install script
+[1.051s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/__pycache__/robot_interface.launch.cpython-310.pyc
+[1.055s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/__pycache__/yolo.launch.cpython-310.pyc
+[1.058s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/nav_extras.launch.py
+[1.063s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/robot_interface.launch.py
+[1.066s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/rtabmap.launch.py
+[1.071s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/yolo.launch.py
+[1.074s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//xacro/robot.xacro
+[1.078s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/.gitkeep
+[1.082s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/camera_config.yaml
+[1.087s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/empty_map.pgm
+[1.091s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/empty_map.yaml
+[1.095s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/nav2_params.yaml
+[1.098s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//worlds/small_room.world
+[1.102s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//worlds/small_room_with_person.world
+[1.106s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/go2_sim_stub_services.py
+[1.110s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/go2_sim_stub_mapping.py
+[1.113s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/sim_cmd_vel_odom.py
+[1.117s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/scan_filter.py
+[1.121s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/pythonpath.sh
+[1.124s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/pythonpath.dsv
+[1.129s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/PKG-INFO
+[1.132s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/SOURCES.txt
+[1.136s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/dependency_links.txt
+[1.142s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/top_level.txt
+[1.147s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg/__init__.py
+[1.151s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/package_run_dependencies/go2_sim_pkg
+[1.156s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/parent_prefix_path/go2_sim_pkg
+[1.159s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/ament_prefix_path.sh
+[1.164s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/ament_prefix_path.dsv
+[1.168s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/path.sh
+[1.172s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/path.dsv
+[1.177s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.bash
+[1.183s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.sh
+[1.188s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.zsh
+[1.193s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.dsv
+[1.198s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/package.dsv
+[1.205s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/packages/go2_sim_pkg
+[1.210s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/cmake/go2_sim_pkgConfig.cmake
+[1.214s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/cmake/go2_sim_pkgConfig-version.cmake
+[1.219s] -- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/package.xml
+[1.259s] Listing '/home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg'...
+[1.260s] Compiling '/home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg/__init__.py'...
+[1.266s] Invoked command in '/home/yl/codes/github/BotBrain/build/go2_sim_pkg' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/yl/codes/github/BotBrain/botbrain_ws/install/bot_yolo:/opt/ros/humble /usr/local/bin/cmake --install /home/yl/codes/github/BotBrain/build/go2_sim_pkg

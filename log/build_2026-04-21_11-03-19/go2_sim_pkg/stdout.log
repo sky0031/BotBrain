@@ -1,0 +1,73 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.11 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclpy: 3.3.16 (/opt/ros/humble/share/rclpy/cmake)
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/yl/codes/github/BotBrain/build/go2_sim_pkg
+Built target ament_cmake_python_symlink_go2_sim_pkg
+running egg_info
+creating go2_sim_pkg.egg-info
+writing go2_sim_pkg.egg-info/PKG-INFO
+writing dependency_links to go2_sim_pkg.egg-info/dependency_links.txt
+writing top-level names to go2_sim_pkg.egg-info/top_level.txt
+writing manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+reading manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+writing manifest file 'go2_sim_pkg.egg-info/SOURCES.txt'
+Built target ament_cmake_python_build_go2_sim_pkg_egg
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/__pycache__/robot_interface.launch.cpython-310.pyc
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/__pycache__/yolo.launch.cpython-310.pyc
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/nav_extras.launch.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/robot_interface.launch.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/rtabmap.launch.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//launch/yolo.launch.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//xacro/robot.xacro
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/.gitkeep
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/camera_config.yaml
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/empty_map.pgm
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/empty_map.yaml
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//config/nav2_params.yaml
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//worlds/small_room.world
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg//worlds/small_room_with_person.world
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/go2_sim_stub_services.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/go2_sim_stub_mapping.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/sim_cmd_vel_odom.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/lib/go2_sim_pkg/scan_filter.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/pythonpath.sh
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/pythonpath.dsv
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/PKG-INFO
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/SOURCES.txt
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/dependency_links.txt
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg-0.0.1-py3.10.egg-info/top_level.txt
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg/__init__.py
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/package_run_dependencies/go2_sim_pkg
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/parent_prefix_path/go2_sim_pkg
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/ament_prefix_path.sh
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/ament_prefix_path.dsv
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/path.sh
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/environment/path.dsv
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.bash
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.sh
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.zsh
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/local_setup.dsv
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/package.dsv
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/ament_index/resource_index/packages/go2_sim_pkg
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/cmake/go2_sim_pkgConfig.cmake
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/cmake/go2_sim_pkgConfig-version.cmake
+-- Symlinking: /home/yl/codes/github/BotBrain/install/go2_sim_pkg/share/go2_sim_pkg/package.xml
+Listing '/home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg'...
+Compiling '/home/yl/codes/github/BotBrain/install/go2_sim_pkg/local/lib/python3.10/dist-packages/go2_sim_pkg/__init__.py'...

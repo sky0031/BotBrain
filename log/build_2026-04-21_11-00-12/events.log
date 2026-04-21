@@ -1,0 +1,32 @@
+[0.000000] (-) TimerEvent: {}
+[0.000163] (-) JobUnselected: {'identifier': 'bot_bringup'}
+[0.000219] (-) JobUnselected: {'identifier': 'bot_custom_interfaces'}
+[0.000255] (-) JobUnselected: {'identifier': 'bot_description'}
+[0.000285] (-) JobUnselected: {'identifier': 'bot_jetson_stats'}
+[0.000310] (-) JobUnselected: {'identifier': 'bot_jetson_stats_interfaces'}
+[0.000337] (-) JobUnselected: {'identifier': 'bot_localization'}
+[0.000363] (-) JobUnselected: {'identifier': 'bot_localization_interfaces'}
+[0.000389] (-) JobUnselected: {'identifier': 'bot_navigation'}
+[0.000415] (-) JobUnselected: {'identifier': 'bot_rosa'}
+[0.000442] (-) JobUnselected: {'identifier': 'bot_state_machine'}
+[0.000469] (-) JobUnselected: {'identifier': 'bot_yolo'}
+[0.000493] (-) JobUnselected: {'identifier': 'champ'}
+[0.000520] (-) JobUnselected: {'identifier': 'champ_base'}
+[0.000547] (-) JobUnselected: {'identifier': 'champ_bringup'}
+[0.000571] (-) JobUnselected: {'identifier': 'champ_config'}
+[0.000596] (-) JobUnselected: {'identifier': 'champ_description'}
+[0.000618] (-) JobUnselected: {'identifier': 'champ_gazebo'}
+[0.000643] (-) JobUnselected: {'identifier': 'champ_msgs'}
+[0.000669] (-) JobUnselected: {'identifier': 'champ_navigation'}
+[0.000697] (-) JobUnselected: {'identifier': 'champ_teleop'}
+[0.000726] (-) JobUnselected: {'identifier': 'g1_pkg'}
+[0.000753] (-) JobUnselected: {'identifier': 'go2_config'}
+[0.000779] (-) JobUnselected: {'identifier': 'go2_description'}
+[0.000806] (-) JobUnselected: {'identifier': 'go2_pkg'}
+[0.000836] (-) JobUnselected: {'identifier': 'go2w_pkg'}
+[0.000875] (-) JobUnselected: {'identifier': 'joystick_bot'}
+[0.000912] (-) JobUnselected: {'identifier': 'tita_pkg'}
+[0.000947] (go2_sim_pkg) JobQueued: {'identifier': 'go2_sim_pkg', 'dependencies': OrderedDict([('bot_custom_interfaces', '/home/yl/codes/github/BotBrain/install/bot_custom_interfaces'), ('bot_localization_interfaces', '/home/yl/codes/github/BotBrain/install/bot_localization_interfaces'), ('bot_navigation', '/home/yl/codes/github/BotBrain/install/bot_navigation'), ('bot_yolo', '/home/yl/codes/github/BotBrain/install/bot_yolo'), ('bot_localization', '/home/yl/codes/github/BotBrain/install/bot_localization')])}
+[0.001014] (go2_sim_pkg) JobStarted: {'identifier': 'go2_sim_pkg'}
+[0.035499] (go2_sim_pkg) JobEnded: {'identifier': 'go2_sim_pkg', 'rc': 1}
+[0.037291] (-) EventReactorShutdown: {}

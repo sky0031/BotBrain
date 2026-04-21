@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!--
+    Front-mounted RGB-D camera for the Go2 simulation.
+
+    Topic contract is aligned with go2_pkg + bot_localization/realsense.launch.py
+    so that bot_yolo and the RTAB-Map RGB-D launches can consume simulated data
+    without any remapping:
+        /front_camera/color/image_raw
+        /front_camera/color/camera_info
+        /front_camera/depth/image_rect_raw
+        /front_camera/depth/camera_info
+        /front_camera/depth/color/points   (available for RTAB-Map; unused by YOLO)
+
+    Frames:
+        base_link -> front_camera_link                 (mechanical / visual)
+        front_camera_link -> front_camera_color_optical_frame   (REP 103: Z forward)
+    The Gazebo plugin uses the optical frame as the data frame so image messages
+    already carry the ROS-conventional orientation.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <joint name="front_camera_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0.29 0 0.06"/>
+        <parent link="base_link"/>
+        <child link="front_camera_link"/>
+    </joint>
+    <link name="front_camera_link">
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <geometry><box size="0.025 0.09 0.025"/></geometry>
+        </collision>
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <geometry><box size="0.025 0.09 0.025"/></geometry>
+            <material name="camera_body">
+                <color rgba="0.1 0.1 0.1 1.0"/>
+            </material>
+        </visual>
+        <inertial>
+            <mass value="1e-5"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+        </inertial>
+    </link>
+
+    <joint name="front_camera_optical_joint" type="fixed">
+        <origin rpy="${-pi/2} 0 ${-pi/2}" xyz="0 0 0"/>
+        <parent link="front_camera_link"/>
+        <child link="front_camera_color_optical_frame"/>
+    </joint>
+    <link name="front_camera_color_optical_frame"/>
+
+    <gazebo reference="front_camera_link">
+        <sensor name="front_camera_rgbd" type="depth">
+            <always_on>true</always_on>
+            <visualize>false</visualize>
+            <update_rate>15</update_rate>
+            <pose>0 0 0 0 0 0</pose>
+            <camera name="front_camera">
+                <horizontal_fov>1.2</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>10.0</far>
+                </clip>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.007</stddev>
+                </noise>
+            </camera>
+            <plugin name="front_camera_plugin" filename="libgazebo_ros_camera.so">
+                <ros>
+                    <!-- gazebo_ros 的 <remapping> source 端必须能解析到 plugin 真实发出的 topic。
+                         不带 namespace、camera_name=front_camera 时，plugin 默认发：
+                            /front_camera/image_raw, /front_camera/camera_info,
+                            /front_camera/depth/image_raw, /front_camera/depth/camera_info,
+                            /front_camera/points
+                         全部用绝对路径 remap 到 realsense2_camera 兼容命名，避免 ~/ 简写
+                         在不同 gazebo_ros 版本下解析行为不一致。 -->
+                    <remapping>/front_camera/image_raw:=/front_camera/color/image_raw</remapping>
+                    <remapping>/front_camera/camera_info:=/front_camera/color/camera_info</remapping>
+                    <remapping>/front_camera/depth/image_raw:=/front_camera/depth/image_rect_raw</remapping>
+                    <remapping>/front_camera/points:=/front_camera/depth/color/points</remapping>
+                </ros>
+                <camera_name>front_camera</camera_name>
+                <frame_name>front_camera_color_optical_frame</frame_name>
+                <hack_baseline>0.07</hack_baseline>
+                <min_depth>0.1</min_depth>
+                <max_depth>10.0</max_depth>
+            </plugin>
+        </sensor>
+    </gazebo>
+</robot>

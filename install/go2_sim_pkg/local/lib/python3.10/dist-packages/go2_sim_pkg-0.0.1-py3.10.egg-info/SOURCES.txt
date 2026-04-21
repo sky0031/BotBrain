@@ -1,0 +1,1 @@
+/home/yl/codes/github/BotBrain/build/go2_sim_pkg/ament_cmake_python/go2_sim_pkg/go2_sim_pkg.egg-info/SOURCES.txt

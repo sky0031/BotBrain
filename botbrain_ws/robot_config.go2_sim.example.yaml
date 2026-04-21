@@ -1,0 +1,27 @@
+# Example robot_config.yaml for running BotBrain against the Go2 Gazebo simulation.
+#
+# Usage:
+#   cp botbrain_ws/robot_config.go2_sim.example.yaml botbrain_ws/robot_config.yaml
+#
+# Then in another terminal, start the simulator first:
+#   bash go2_simulation/run.sh --rviz
+#
+# Then build + bringup:
+#   cd botbrain_ws
+#   colcon build --symlink-install
+#   source install/setup.bash
+#   ros2 launch bot_bringup bringup.launch.py
+#
+# See learn_doc/go2_sim_接入计划.md stage 2 for rationale.
+
+robot_configuration:
+  robot_name: ""                  # empty => no TF / topic prefix; matches sim defaults
+  robot_model: "go2_sim"          # selects go2_sim_pkg as the adapter
+  description_file_type: "xacro"
+  network_interface: "lo"         # unused by go2_sim, kept non-empty for safety
+  tita_namespace: ""
+  openai_api_key: ""
+  wifi_interface: ""
+  wifi_ssid: ""
+  wifi_password: ""
+  default_map: ""
